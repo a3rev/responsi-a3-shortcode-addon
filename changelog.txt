@@ -2,13 +2,9 @@
 
 = 3.1.0 - 2026/12/23 =
 * This security release hardens the shortcode dialogs, the shortcode output and the Customizer settings.
-* Security - Only users who can edit posts or pages can open the shortcode dialogs, and only the plugin's own dialog files are loaded
-* Security - Escape the values the shortcode dialogs print
-* Security - Only users who can edit posts or pages can use the dialogs' link check, and it no longer checks local or private addresses
-* Security - Allow only heading levels 1 to 6 in the title shortcode
-* Security - Escape the social icon link and the image alt text in the icon, list and flip box shortcodes
-* Security - Customizer: save the sanitized values, and use posted values only in the Customizer preview
-* Security - Escape closing style tags in the generated stylesheet
+* Security - Only users who can edit posts or pages can open the shortcode dialogs or use their link check; the dialogs load only the plugin's own files and escape what they print, and the link check refuses local or private addresses
+* Security - Escape the heading level, social icon link and image alt text in shortcode output
+* Security - Customizer: save the sanitized values, use posted values only in the Customizer preview, escape closing style tags in the stylesheet
 
 = 3.0.9 - 2022/03/29 =
 * This security hardening release follows a full PHPCS code audit with code refactoring and security hardening including additional escaping and sanitizing.
