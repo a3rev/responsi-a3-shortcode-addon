@@ -1,6 +1,6 @@
 *** Responsi Shortcodes Changelog ***
 
-= 3.1.0 - 2026/12/23 =
+= 3.1.0 - 2026/12/24 =
 * This security release hardens the shortcode dialogs, the shortcode output and the Customizer settings.
 * Security - Only users who can edit posts or pages can open the shortcode dialogs or use their link check; the dialogs load only the plugin's own files and escape what they print, and the link check refuses local or private addresses
 * Security - Escape the heading level, social icon link and image alt text in shortcode output
