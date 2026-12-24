@@ -191,7 +191,7 @@ class Lists {
 				$alt = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 			}
 
-			$icons = sprintf( '<i class="listicon"><img src="%s" width="%s" height="%s" alt="%s" class="image-icon%s" %s %s /></i>', $image, $image_width, $image_height, $alt, $class, $data_animation, $css  );
+			$icons = sprintf( '<i class="listicon"><img src="%s" width="%s" height="%s" alt="%s" class="image-icon%s" %s %s /></i>', $image, $image_width, $image_height, esc_attr( $alt ), $class, $data_animation, $css  );
 		}
 
 		if( $fronticon == 'yes' && $frontimage != 'yes' && $icon != '') {

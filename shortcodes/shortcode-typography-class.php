@@ -186,6 +186,8 @@ class Typography {
 
 		self::$args = $defaults;
 
+		$tags = in_array( $tags, array( '1', '2', '3', '4', '5', '6' ), true ) ? $tags : '1';
+
 		if( ! $separator ) {
 			self::$args['separator'] = $separator = 'double';
 		}

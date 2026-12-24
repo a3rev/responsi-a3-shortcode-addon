@@ -110,7 +110,7 @@ class SocialLinks {
 		$alt = '';
 
 		if( $icon != '') {
-			$icons = sprintf( '<a class="responsi-social-icon" %s href="%s" style="%s"><i class="responsi-shortcode-icon shortcode-icon-%s%s%s" %s></i></a>', $target, $url, $container_mp, $icon, $size_class,$class, $css );
+			$icons = sprintf( '<a class="responsi-social-icon" %s href="%s" style="%s"><i class="responsi-shortcode-icon shortcode-icon-%s%s%s" %s></i></a>', $target, esc_url( $url ), $container_mp, $icon, $size_class,$class, $css );
 		}
 
 		return $icons;

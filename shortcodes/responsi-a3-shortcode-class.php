@@ -113,8 +113,12 @@ class HookFunction {
 	}
 
 	public function shortcode_open_dialog() {
+		$open_dialog = isset( $_POST['open_dialog'] ) ? wp_unslash( $_POST['open_dialog'] ) : '';
+		if ( ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) || ! is_string( $open_dialog ) || ! preg_match( '/^open-dialog(-[a-z-]+)?\.php$/', $open_dialog ) || ! file_exists( RESPONSI_A3_SC_PATH . '/shortcodes/js/' . $open_dialog ) ) {
+			die();
+		}
 		ob_start();
-		include_once( RESPONSI_A3_SC_PATH.'/shortcodes/js/'.$_POST['open_dialog']);
+		include_once( RESPONSI_A3_SC_PATH.'/shortcodes/js/'.$open_dialog );
 		$content = ob_get_contents();
 		ob_clean();
 		echo $content;
@@ -311,15 +315,19 @@ class HookFunction {
 	} // End filter_mce_buttons()
 
 	public static function ajax_action_check_url() {
+		if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) {
+			die();
+		}
+
 		$hadError = true;
+		$exists   = false;
 
-		$url = isset( $_REQUEST['url'] ) ? $_REQUEST['url'] : '';
+		$url = isset( $_REQUEST['url'] ) ? esc_url_raw( wp_unslash( $_REQUEST['url'] ) ) : '';
 
-		if ( strlen( $url ) > 0  && function_exists( 'get_headers' ) ) {
-			$url = esc_url( $url );
-			$file_headers = @get_headers( $url );
-			$exists       = $file_headers && $file_headers[0] != 'HTTP/1.1 404 Not Found';
-			$hadError     = false;
+		if ( strlen( $url ) > 0 ) {
+			$response = wp_safe_remote_head( $url );
+			$exists   = ! is_wp_error( $response ) && 404 !== wp_remote_retrieve_response_code( $response );
+			$hadError = false;
 		}
 
 		echo '{ "exists": '. ($exists ? '1' : '0') . ($hadError ? ', "error" : 1 ' : '') . ' }';

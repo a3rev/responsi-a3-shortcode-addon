@@ -266,7 +266,7 @@ class Flipboxes {
 				$alt = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 			}
 
-			$icon_output = sprintf( '<img src="%s" width="%s" height="%s" alt="%s" %s />', $image, $image_width, $image_height, $alt, \A3Rev\RShortcode\HookFunction::attributes( 'flip-box-shortcode-icon' )  );
+			$icon_output = sprintf( '<img src="%s" width="%s" height="%s" alt="%s" %s />', $image, $image_width, $image_height, esc_attr( $alt ), \A3Rev\RShortcode\HookFunction::attributes( 'flip-box-shortcode-icon' )  );
 		}
 		if( $fronticon == 'yes' && $icon ) {
 			$icon_output = sprintf( '<i %s></i>', \A3Rev\RShortcode\HookFunction::attributes( 'flip-box-shortcode-icon' ) );

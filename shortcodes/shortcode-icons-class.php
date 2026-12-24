@@ -166,7 +166,7 @@ class Icons {
 				$alt = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 			}
 
-			$icons = sprintf( '<img src="%s" width="%s" height="%s" alt="%s" class="image-icon%s" %s %s />', $image, $image_width, $image_height, $alt, $class, $data_animation, $css  );
+			$icons = sprintf( '<img src="%s" width="%s" height="%s" alt="%s" class="image-icon%s" %s %s />', $image, $image_width, $image_height, esc_attr( $alt ), $class, $data_animation, $css  );
 		}
 
 		if( $fronticon == 'yes' && $frontimage != 'yes' && $icon != '') {

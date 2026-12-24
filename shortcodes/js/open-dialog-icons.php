@@ -10,6 +10,7 @@ $url = $path_bits[0];
 
 // Require WordPress bootstrap.
 require_once( $url . '/wp-load.php' );
+if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) ) die();
 
 // Nonce security check.
 //$nonce = $_GET['shortcodes-nonce'];
@@ -48,7 +49,7 @@ global $ICONS;
 </head>
 <body>
 <div id="responsi-dialog">
-<input type="hidden" id="icon_type" name="icon_type" value="<?php echo $_REQUEST['icon_type'];?>" >
+<input type="hidden" id="icon_type" name="icon_type" value="<?php echo esc_attr( wp_unslash( $_REQUEST['icon_type'] ) );?>" >
 <div id="responsi-options-buttons" class="clear_fix">
 	<div class="alignleft">
 	    <input type="button" id="responsi-btn-cancel" class="button" name="cancel" value="Cancel" accesskey="C" />
@@ -63,11 +64,11 @@ global $ICONS;
 	<?php
 	if( 'false' != $_REQUEST['icon_type']){
 	?>
-    	<h3><?php echo sprintf(__( 'Customize the default <i class="mce-ico mce-i-awesome shortcode-icon-%s"></i> Shortcode style [<a href="%s" target="_blank" rel="noopener">create here</a>]', 'responsi_a3_shortcode' ), $_REQUEST['icon_type'], admin_url( 'admin.php?page=responsithemes_a3_shortcode' )); ?></h3>
+    	<h3><?php echo sprintf(__( 'Customize the default <i class="mce-ico mce-i-awesome shortcode-icon-%s"></i> Shortcode style [<a href="%s" target="_blank" rel="noopener">create here</a>]', 'responsi_a3_shortcode' ), esc_attr( wp_unslash( $_REQUEST['icon_type'] ) ), admin_url( 'admin.php?page=responsithemes_a3_shortcode' )); ?></h3>
     <?php
     }else{
     	?>
-	    <h3><?php echo $_REQUEST['title'];?> Shortcode</h3>
+	    <h3><?php echo esc_html( wp_unslash( $_REQUEST['title'] ) );?> Shortcode</h3>
 	    <?php
     }
 	?>
